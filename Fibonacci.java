@@ -1,50 +1,49 @@
+
 import java.util.Scanner;
 
-public class Fibonacci {
-    public static void main(String[] args) {
+public class Main {
 
-        Scanner sc = new Scanner(System.in);
+    // 1. Iterative Approach
+    static void fibonacciIterative(int n) {
+        int a = 0, b = 1;
 
-        System.out.print("Enter number of terms: ");
-        int n = sc.nextInt();
-
-        int a = 0, b = 1, c;
-
-        System.out.println("Fibonacci Series:");
+        System.out.print("Iterative: ");
 
         for (int i = 0; i < n; i++) {
-
             System.out.print(a + " ");
 
-            // Calculate next number
-            c = a + b;
-
-            // Update values
+            int c = a + b;
             a = b;
             b = c;
         }
-
-        sc.close();
+        System.out.println();
     }
-}
 
+    // 2. Recursive Approach
+    static int fibonacciRecursive(int n) {
+        if (n <= 1) {
+            return n;
+        }
 
-class FibonacciRecursive {
-
-    // Recursive function
-    static 
+        return fibonacciRecursive(n - 1)
+             + fibonacciRecursive(n - 2);
+    }
 
     public static void main(String[] args) {
 
         Scanner sc = new Scanner(System.in);
 
-        System.out.print("Enter number of terms: ");
+        System.out.print("Enter n: ");
         int n = sc.nextInt();
 
-        System.out.println("Fibonacci Series:");
+        // Calling iterative method
+        fibonacciIterative(n);
+
+        // Calling recursive method
+        System.out.print("Recursive: ");
 
         for (int i = 0; i < n; i++) {
-            System.out.print(fibonacci(i) + " ");
+            System.out.print(fibonacciRecursive(i) + " ");
         }
 
         sc.close();
