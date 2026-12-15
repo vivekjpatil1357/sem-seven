@@ -1,8 +1,19 @@
+
 public class NQueens {
 
-    static int N = 4;
+    static int N = 30;
 
-    static int[][] board = new int[N][N];
+    static char[][] board = new char[N][N];
+
+    // Initialize board
+    static void initialize() {
+
+        for (int i = 0; i < N; i++) {
+            for (int j = 0; j < N; j++) {
+                board[i][j] = '.';
+            }
+        }
+    }
 
     // Check whether position is safe
     static boolean isSafe(int row, int col) {
@@ -10,7 +21,7 @@ public class NQueens {
         // Check upper column
         for (int i = 0; i < row; i++) {
 
-            if (board[i][col] == 1) {
+            if (board[i][col] == 'Q') {
                 return false;
             }
         }
@@ -21,7 +32,7 @@ public class NQueens {
 
         while (i >= 0 && j >= 0) {
 
-            if (board[i][j] == 1) {
+            if (board[i][j] == 'Q') {
                 return false;
             }
 
@@ -35,7 +46,7 @@ public class NQueens {
 
         while (i >= 0 && j < N) {
 
-            if (board[i][j] == 1) {
+            if (board[i][j] == 'Q') {
                 return false;
             }
 
@@ -60,15 +71,15 @@ public class NQueens {
             if (isSafe(row, col)) {
 
                 // Place Queen
-                board[row][col] = 1;
+                board[row][col] = 'Q';
 
                 // Move to next row
                 if (solve(row + 1)) {
                     return true;
                 }
 
-                // Remove Queen
-                board[row][col] = 0;
+                // Backtrack
+                board[row][col] = '.';
             }
         }
 
@@ -77,10 +88,9 @@ public class NQueens {
 
     public static void main(String[] args) {
 
-        // Place first Queen
-        board[0][1] = 1;
+        initialize();
 
-        if (solve(1)) {
+        if (solve(0)) {
 
             System.out.println("N-Queens Solution:");
 

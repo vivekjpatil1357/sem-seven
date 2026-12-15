@@ -5,17 +5,36 @@ public class FractionalKnapsack {
 
     public static void main(String[] args) {
 
-        int[] weight = {10, 20, 30};
-        int[] profit = {60, 100, 120};
+        Scanner sc = new Scanner(System.in);
 
-        int capacity = 50;
+        // Accept number of items
+        System.out.print("Enter number of items: ");
+        int n = sc.nextInt();
 
-        int n = weight.length;
+        int[] weight = new int[n];
+        int[] profit = new int[n];
+
+        // Accept weights
+        System.out.println("Enter weights of items:");
+        for (int i = 0; i < n; i++) {
+            weight[i] = sc.nextInt();
+        }
+
+        // Accept profits
+        System.out.println("Enter profits of items:");
+        for (int i = 0; i < n; i++) {
+            profit[i] = sc.nextInt();
+        }
+
+        // Accept knapsack capacity
+        System.out.print("Enter knapsack capacity: ");
+        int capacity = sc.nextInt();
 
         double totalProfit = 0;
 
         // Calculate profit per unit weight
-        double[] ratio = new double[n];
+        double[] 
+         = new double[n];
 
         for (int i = 0; i < n; i++) {
             ratio[i] = (double) profit[i] / weight[i];
@@ -46,6 +65,10 @@ public class FractionalKnapsack {
         // Select items
         for (int i = 0; i < n; i++) {
 
+            if (capacity == 0) {
+                break;
+            }
+
             if (weight[i] <= capacity) {
 
                 totalProfit += profit[i];
@@ -60,5 +83,7 @@ public class FractionalKnapsack {
         }
 
         System.out.println("Maximum Profit: " + totalProfit);
+
+        sc.close();
     }
 }

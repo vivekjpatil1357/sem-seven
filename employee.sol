@@ -1,9 +1,9 @@
+
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
 contract EmployeeData {
 
-    // Structure to store employee details
     struct Employee {
         uint id;
         string name;
@@ -11,17 +11,18 @@ contract EmployeeData {
         string joiningDate;
     }
 
-    // Store employee information
-    Employee public employee;
+    // Store multiple employees using ID as key
+    mapping(uint => Employee) public employees;
 
-    // Function to set employee details
+    // Add employee
     function setEmployee(
         uint _id,
         string memory _name,
         uint _salary,
         string memory _joiningDate
     ) public {
-        employee = Employee(
+
+        employees[_id] = Employee(
             _id,
             _name,
             _salary,
@@ -29,16 +30,18 @@ contract EmployeeData {
         );
     }
 
-    // Function to display employee details
-    function getEmployee()
+    // Retrieve employee using ID
+    function getEmployee(uint _id)
         public view
         returns (uint, string memory, uint, string memory)
     {
+        Employee memory emp = employees[_id];
+
         return (
-            employee.id,
-            employee.name,
-            employee.salary,
-            employee.joiningDate
+            emp.id,
+            emp.name,
+            emp.salary,
+            emp.joiningDate
         );
     }
 }

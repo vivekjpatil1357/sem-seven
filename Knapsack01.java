@@ -1,14 +1,34 @@
 
+import java.util.*;
+
 public class Knapsack01 {
 
     public static void main(String[] args) {
 
-        int[] weight = {1, 2, 3};
-        int[] profit = {6, 10, 12};
+        Scanner sc = new Scanner(System.in);
 
-        int capacity = 5;
+        // Number of items
+        System.out.print("Enter number of items: ");
+        int n = sc.nextInt();
 
-        int n = weight.length;
+        int[] weight = new int[n];
+        int[] profit = new int[n];
+
+        // Input weights
+        System.out.println("Enter weights:");
+        for (int i = 0; i < n; i++) {
+            weight[i] = sc.nextInt();
+        }
+
+        // Input profits
+        System.out.println("Enter profits:");
+        for (int i = 0; i < n; i++) {
+            profit[i] = sc.nextInt();
+        }
+
+        // Knapsack capacity
+        System.out.print("Enter capacity: ");
+        int capacity = sc.nextInt();
 
         // Create DP table
         int[][] dp = new int[n + 1][capacity + 1];
@@ -21,7 +41,6 @@ public class Knapsack01 {
                 if (weight[i - 1] <= w) {
 
                     dp[i][w] = Math.max(
-
                         profit[i - 1] +
                         dp[i - 1][w - weight[i - 1]],
 
@@ -35,7 +54,8 @@ public class Knapsack01 {
             }
         }
 
-        System.out.println("Maximum Profit: "
-                           + dp[n][capacity]);
+        System.out.println("Maximum Profit: " + dp[n][capacity]);
+
+        sc.close();
     }
 }
