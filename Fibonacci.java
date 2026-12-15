@@ -1,7 +1,7 @@
 
 import java.util.Scanner;
 
-public class Main {
+public class Fibonacci {
 
     // 1. Iterative Approach
     static void fibonacciIterative(int n) {
